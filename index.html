@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAGAR.EXE — AI · Data · Coding · Ideas</title>
+  <meta name="description" content="Portfolio of Sagar M Mulakoppadda — CS Engineer specialising in AI, Data Science, Machine Learning and full-stack development." />
+  <meta name="keywords" content="Sagar Mulakoppadda, AI, Machine Learning, Data Science, Python, Computer Vision, RAG, Portfolio" />
+  <meta name="author" content="Sagar M Mulakoppadda" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --bg:          #0d0b1e;
+      --panel-bg:    #0f1a08;
+      --panel-brd:   #3d6a22;
+      --panel-lit:   #7ec850;
+      --sky-top:     #0d0b1e;
+      --sky-mid:     #2d1b5e;
+      --sunset:      #c45c2a;
+      --gold:        #e8942a;
+      --cream:       #d4c89a;
+      --white:       #f0e8d0;
+      --dim:         #6a5e42;
+      --yellow:      #f5c842;
+      --blue:        #4a90d9;
+      --red:         #e84040;
+      --orange:      #e87c20;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'VT323', monospace;
+      font-size: 20px;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--panel-brd); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--panel-lit); }
+
+    /* ============================================================
+       BOOT SCREEN
+    ============================================================ */
+    #boot {
+      position: fixed; inset: 0; background: #000;
+      z-index: 9999; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    /* scanlines */
+    #boot::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px,
+        rgba(0,0,0,0.18) 2px, rgba(0,0,0,0.18) 4px);
+      z-index: 1;
+    }
+    .boot-wrap {
+      position: relative; z-index: 2;
+      width: min(600px, 92vw); padding: 32px 36px;
+      border: 2px solid #00ff41;
+      background: rgba(0,255,65,.025);
+      box-shadow: 0 0 40px rgba(0,255,65,.25), inset 0 0 30px rgba(0,255,65,.03);
+    }
+    .boot-logo {
+      font-family: 'Press Start 2P', cursive;
+      font-size: clamp(14px,3.5vw,26px);
+      color: #00ff41; text-shadow: 0 0 20px #00ff41;
+      margin-bottom: 28px; letter-spacing: 3px;
+    }
+    #boot-lines {
+      max-height: 240px; overflow: hidden;
+      display: flex; flex-direction: column; gap: 1px;
+    }
+    .bl {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: clamp(11px,1.8vw,14px);
+      line-height: 1.9; color: #00cc33;
+      opacity: 0; animation: bfin .06s forwards;
+    }
+    .bl.ok   { color: #7ec850; }
+    .bl.head { color: #00ff41; }
+    .bl.warn { color: #f5c842; }
+    @keyframes bfin { to { opacity: 1; } }
+    #boot-press {
+      margin-top: 24px;
+      font-family: 'Press Start 2P', cursive;
+      font-size: clamp(7px,1.4vw,10px); color: #f5c842;
+      display: none; animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    #boot-skip {
+      position: absolute; bottom: 18px; right: 18px; z-index: 3;
+      background: transparent; border: 1px solid #00ff41; color: #00ff41;
+      font-family: 'Press Start 2P', cursive; font-size: 7px;
+      padding: 7px 11px; cursor: pointer; transition: all .2s;
+    }
+    #boot-skip:hover { background: #00ff41; color: #000; }
+
+    #portfolio { display: none; min-height: 100vh; }
+
+    /* ============================================================
+       FIXED NAV PANEL
+    ============================================================ */
+    #nav {
+      position: fixed; top: 50%; left: 16px; right: auto;
+      transform: translateY(-50%);
+      z-index: 200; width: 195px;
+      touch-action: none;
+    }
+    .nav-inner {
+      background: rgba(15,26,8,.97);
+      border: 2px solid var(--panel-brd);
+      box-shadow: 5px 5px 0 rgba(0,0,0,.85), 0 0 24px rgba(126,200,80,.08);
+      backdrop-filter: blur(6px);
+      user-select: none;
+    }
+    .nav-topbar {
+      background: var(--panel-brd); padding: 6px 10px;
+      display: flex; align-items: center; gap: 6px;
+      cursor: grab;
+    }
+    .nav-topbar:active { cursor: grabbing; }
+    .nav-sig { display:flex; align-items:flex-end; gap:2px; }
+    .nav-sig span { width:3px; background: #0d1a08; border-radius:1px; }
+    .nav-bat {
+      margin-left: auto; display:flex; align-items:center; gap:2px;
+    }
+    .bat-shell {
+      width:20px; height:10px; border:1.5px solid #0d1a08;
+      border-radius:2px; padding:1.5px; position:relative; display:flex;
+    }
+    .bat-shell::after {
+      content:''; position:absolute; right:-4px; top:50%; transform:translateY(-50%);
+      width:3px; height:5px; background:#0d1a08; border-radius:0 1px 1px 0;
+    }
+    .bat-fill { flex:1; background:#0d1a08; border-radius:1px; }
+    .nav-mail { font-size:11px; margin-left:4px; }
+    .nav-items { list-style: none; }
+    .nav-item {
+      padding: 9px 10px; border-bottom:1px solid rgba(61,106,34,.25);
+      cursor: pointer; display:flex; align-items:center; gap:7px;
+      font-family: 'Press Start 2P', cursive; font-size:7px; color:var(--cream);
+      transition: background .12s, color .12s; user-select:none;
+      text-decoration: none;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: rgba(126,200,80,.12); color: var(--panel-lit);
+    }
+    .nav-item.sel {
+      background: var(--panel-brd); color: #0d1a08;
+    }
+    .nav-item.sel .ni-cur { opacity:1; }
+    .ni-cur { font-size:8px; color:var(--yellow); opacity:0; }
+    .ni-ico { width:14px; text-align:center; font-size:12px; }
+    .nav-cta {
+      margin:8px; padding:8px; text-align:center;
+      font-family:'Press Start 2P',cursive; font-size:6px; color:var(--panel-lit);
+      border:1px solid var(--panel-brd); cursor:pointer; transition:all .2s;
+    }
+    .nav-cta:hover { background:var(--panel-brd); color:#0d1a08; }
+
+    /* Mobile nav toggle */
+    #nav-tog {
+      display:none; position:fixed; top:48px; left:10px; z-index:201;
+      background:var(--panel-bg); border:2px solid var(--panel-brd);
+      color:var(--panel-lit); font-family:'Press Start 2P',cursive;
+      font-size:9px; padding:8px 10px; cursor:pointer; line-height:1;
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      position: relative; width:100%; height:100vh; overflow:hidden;
+    }
+    #hc { /* hero canvas */
+      position:absolute; inset:0; width:100%; height:100%;
+      image-rendering: pixelated;
+    }
+    /* scanline overlay */
+    #hero::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background: repeating-linear-gradient(0deg, transparent, transparent 3px,
+        rgba(0,0,0,0.07) 3px, rgba(0,0,0,0.07) 4px);
+      z-index:2;
+    }
+    .hero-ui { position:absolute; inset:0; z-index:3; pointer-events:none; }
+
+    /* HUD top bar */
+    .hud-bar {
+      position:absolute; top:0; left:0; right:0; height:34px;
+      background:rgba(0,0,0,.5); border-bottom:2px solid var(--panel-brd);
+      backdrop-filter:blur(4px); display:flex; align-items:center;
+      justify-content:space-between; padding:0 14px; pointer-events:all;
+    }
+    .hud-sigs { display:flex; align-items:flex-end; gap:3px; }
+    .hud-s { width:4px; background:var(--panel-lit); border-radius:1px; }
+    .hud-center {
+      font-family:'Press Start 2P',cursive; font-size:8px; color:var(--cream);
+      letter-spacing:1px;
+    }
+    .hud-right { display:flex; align-items:center; gap:10px; }
+    .hud-bat-wrap { display:flex; align-items:center; }
+    .hud-bat {
+      width:22px; height:11px; border:1.5px solid var(--cream);
+      border-radius:2px; position:relative; display:flex; padding:2px;
+    }
+    .hud-bat::after {
+      content:''; position:absolute; right:-4px; top:50%; transform:translateY(-50%);
+      width:3px; height:5px; background:var(--cream); border-radius:0 1px 1px 0;
+    }
+    .hud-bat-f { flex:1; background:var(--panel-lit); border-radius:1px; }
+
+    /* Name box */
+    .hero-name-box {
+      position:absolute; top:50px; right:26px;
+      text-align:right;
+    }
+    .hero-arrow {
+      font-family:'Press Start 2P',cursive; font-size:10px; color:var(--yellow);
+      margin-bottom:4px; display:block;
+    }
+    .hero-name {
+      font-family:'Press Start 2P',cursive;
+      font-size:clamp(22px,5.5vw,52px); color:var(--white);
+      text-shadow:4px 4px 0 rgba(0,0,0,.85),0 0 30px rgba(245,200,66,.25);
+      letter-spacing:4px; line-height:1.05;
+    }
+    .hero-tag {
+      margin-top:10px; font-family:'Press Start 2P',cursive;
+      font-size:clamp(5px,1.1vw,9px); color:var(--cream);
+      letter-spacing:2px; display:flex; justify-content:flex-end;
+      gap:7px; align-items:center;
+    }
+    .hero-dot { color:var(--yellow); }
+
+    /* Quote box */
+    .hero-quote {
+      position:absolute; bottom:165px; left:230px;
+      background:rgba(15,26,8,.92); border:2px solid var(--panel-brd);
+      padding:10px 14px; max-width:195px;
+      box-shadow:4px 4px 0 rgba(0,0,0,.85);
+    }
+    .hero-quote p { font-size:17px; color:var(--cream); line-height:1.45; }
+    .hero-quote-sig {
+      font-family:'Press Start 2P',cursive; font-size:6px;
+      color:var(--panel-lit); margin-top:6px;
+    }
+    .hero-quote-arr { text-align:right; font-size:11px; color:var(--panel-lit); margin-top:3px; }
+
+    /* Press any key prompt */
+    .hero-pkey {
+      position:absolute; bottom:26px; right:26px;
+      background:rgba(15,26,8,.92); border:2px solid var(--panel-brd);
+      padding:10px 16px; display:flex; align-items:center; gap:8px;
+      font-family:'Press Start 2P',cursive; font-size:8px; color:var(--cream);
+      cursor:pointer; pointer-events:all; text-decoration:none;
+      box-shadow:4px 4px 0 rgba(0,0,0,.85);
+      animation:pkeypulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pkeypulse {
+      0%,100%{box-shadow:4px 4px 0 rgba(0,0,0,.85),0 0 0 rgba(126,200,80,0)}
+      50%{box-shadow:4px 4px 0 rgba(0,0,0,.85),0 0 18px rgba(126,200,80,.35)}
+    }
+    /* Scroll hint */
+    .hero-scroll {
+      position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+      font-family:'Press Start 2P',cursive; font-size:6px; color:var(--dim);
+      display:flex; flex-direction:column; align-items:center; gap:5px;
+      animation:scrollbounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollbounce {
+      0%,100%{transform:translateX(-50%) translateY(0)}
+      50%{transform:translateX(-50%) translateY(7px)}
+    }
+
+    /* ============================================================
+       SHARED SECTION STYLES
+    ============================================================ */
+    .sec {
+      padding: 72px 40px 72px 228px;
+      position: relative; min-height: 80vh;
+    }
+    .sec-hd { margin-bottom:36px; }
+    .sec-title {
+      font-family:'Press Start 2P',cursive; font-size:clamp(14px,2.8vw,22px);
+      color:var(--panel-lit); display:flex; align-items:center; gap:10px;
+    }
+    .sec-title::before { content:'▶'; color:var(--yellow); font-size:13px; }
+    .sec-sub { font-size:17px; color:var(--dim); margin:6px 0 0 24px; }
+    .px-div {
+      height:2px; margin:18px 0;
+      background:repeating-linear-gradient(90deg,
+        var(--panel-brd) 0,var(--panel-brd) 8px,transparent 8px,transparent 16px);
+    }
+
+    /* Reveal animation */
+    .rv {
+      opacity:0; transform:translateY(28px);
+      transition:opacity .7s ease,transform .7s ease;
+    }
+    .rv.in { opacity:1; transform:translateY(0); }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about { background:linear-gradient(180deg,var(--bg) 0%,#0f0d28 100%); }
+    .about-grid {
+      display:grid; grid-template-columns:220px 1fr; gap:32px; align-items:start;
+    }
+
+    /* Character card */
+    .char-card {
+      background:var(--panel-bg); border:2px solid var(--panel-brd);
+      padding:18px; box-shadow:5px 5px 0 rgba(0,0,0,.85);
+    }
+    .char-portrait {
+      width:100%; aspect-ratio:1;
+      background:linear-gradient(135deg,#1a2a3a,#0d0b1e);
+      border:2px solid var(--panel-brd); margin-bottom:14px;
+      display:flex; align-items:center; justify-content:center; overflow:hidden;
+      position:relative;
+    }
+    #portrait-canvas { image-rendering:pixelated; }
+    .char-name {
+      font-family:'Press Start 2P',cursive; font-size:8px; color:var(--white);
+      margin-bottom:4px;
+    }
+    .char-cls {
+      font-family:'Press Start 2P',cursive; font-size:5.5px; color:var(--yellow);
+      margin-bottom:14px; line-height:1.7;
+    }
+    .stat-r {
+      display:flex; justify-content:space-between;
+      font-family:'Press Start 2P',cursive; font-size:5.5px;
+      color:var(--dim); padding:4px 0; border-bottom:1px solid rgba(61,106,34,.18);
+    }
+    .stat-r:last-child{border:none}
+    .stat-r span:last-child { color:var(--panel-lit); }
+
+    /* Bio + education */
+    .about-col { display:flex; flex-direction:column; gap:22px; }
+    .panel {
+      background:var(--panel-bg); border:2px solid var(--panel-brd);
+      padding:20px; box-shadow:4px 4px 0 rgba(0,0,0,.85);
+    }
+    .panel-title {
+      font-family:'Press Start 2P',cursive; font-size:7px; color:var(--yellow);
+      margin-bottom:12px;
+    }
+    .panel p { font-size:19px; line-height:1.6; color:var(--cream); }
+    .panel p + p { margin-top:10px; }
+    .edu-badge {
+      display:inline-block; background:var(--yellow); color:#0d1a08;
+      font-family:'Press Start 2P',cursive; font-size:5.5px;
+      padding:3px 7px; margin-right:10px;
+    }
+    .edu-name {
+      font-family:'Press Start 2P',cursive; font-size:8px; color:var(--panel-lit);
+      margin-bottom:6px;
+    }
+    .edu-detail { font-size:19px; color:var(--cream); }
+    .edu-yr {
+      font-family:'Press Start 2P',cursive; font-size:5.5px; color:var(--dim);
+      margin-top:5px;
+    }
+
+    /* ============================================================
+       PROJECTS SECTION
+    ============================================================ */
+    #projects { background:linear-gradient(180deg,#0f0d28 0%,#0a0818 100%); }
+    .proj-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:22px;
+    }
+    .mc { /* mission card */
+      background:var(--panel-bg); border:2px solid var(--panel-brd);
+      box-shadow:5px 5px 0 rgba(0,0,0,.85); position:relative;
+      overflow:hidden; transition:transform .18s,box-shadow .18s;
+    }
+    .mc:hover { transform:translate(-2px,-2px); box-shadow:8px 8px 0 rgba(0,0,0,.85); }
+    .mc::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:3px;
+      background:var(--yellow);
+    }
+    .mc-hd {
+      padding:14px 18px 11px; border-bottom:1px solid rgba(61,106,34,.35);
+      display:flex; align-items:flex-start; justify-content:space-between; gap:8px;
+    }
+    .mc-id {
+      font-family:'Press Start 2P',cursive; font-size:5.5px; color:var(--dim);
+      margin-bottom:4px;
+    }
+    .mc-name {
+      font-family:'Press Start 2P',cursive; font-size:8.5px; color:var(--panel-lit);
+      line-height:1.55; flex:1;
+    }
+    .mc-status {
+      font-family:'Press Start 2P',cursive; font-size:5.5px; color:var(--yellow);
+      background:rgba(245,200,66,.08); border:1px solid var(--yellow);
+      padding:3px 6px; white-space:nowrap; flex-shrink:0;
+    }
+    .mc-body { padding:14px 18px; }
+    .mc-sub {
+      font-family:'Press Start 2P',cursive; font-size:5.5px; color:var(--orange);
+      margin-bottom:9px; line-height:1.6;
+    }
+    .mc-desc { font-size:18px; color:var(--cream); line-height:1.5; margin-bottom:12px; }
+    .mc-ul {
+      list-style:none; margin-bottom:12px; display:flex; flex-direction:column; gap:5px;
+    }
+    .mc-ul li {
+      font-size:16px; color:var(--dim); line-height:1.4;
+      padding-left:14px; position:relative;
+    }
+    .mc-ul li::before {
+      content:'◆'; position:absolute; left:0; font-size:7px;
+      color:var(--panel-brd); top:4px;
+    }
+    .tags { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px; }
+    .tag {
+      background:rgba(74,144,217,.12); border:1px solid var(--blue);
+      color:var(--blue); font-family:'Press Start 2P',cursive;
+      font-size:5.5px; padding:3px 7px;
+    }
+    .mc-links { display:flex; gap:8px; }
+    .mc-link {
+      font-family:'Press Start 2P',cursive; font-size:5.5px;
+      padding:6px 10px; border:1px solid; transition:all .18s; text-decoration:none;
+    }
+    .mc-link.gh { color:var(--cream); border-color:var(--dim); }
+    .mc-link.gh:hover { background:var(--cream); color:var(--bg); }
+    .mc-link.lv { color:var(--panel-lit); border-color:var(--panel-lit); }
+    .mc-link.lv:hover { background:var(--panel-lit); color:var(--bg); }
+
+    /* ============================================================
+       SKILLS SECTION
+    ============================================================ */
+    #skills { background:linear-gradient(180deg,#0a0818 0%,#0d0b1e 100%); }
+    .sk-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:26px;
+    }
+    .sk-cat {
+      background:var(--panel-bg); border:2px solid var(--panel-brd);
+      padding:18px; box-shadow:4px 4px 0 rgba(0,0,0,.85);
+    }
+    .sk-cat-title {
+      font-family:'Press Start 2P',cursive; font-size:7px; color:var(--yellow);
+      margin-bottom:14px; display:flex; align-items:center; gap:7px;
+    }
+    .sk-cat-title::before {
+      content:''; display:inline-block; width:7px; height:7px; background:var(--yellow);
+    }
+    .sk-bar-wrap { margin-bottom:12px; }
+    .sk-lbl {
+      display:flex; justify-content:space-between;
+      font-family:'Press Start 2P',cursive; font-size:5.5px; color:var(--cream);
+      margin-bottom:4px;
+    }
+    .sk-track {
+      height:11px; background:rgba(0,0,0,.5); border:1px solid var(--panel-brd);
+      position:relative; overflow:hidden;
+    }
+    .sk-fill {
+      height:100%; width:0%;
+      background:linear-gradient(90deg,var(--panel-lit),#b4e870);
+      transition:width 1.5s cubic-bezier(.1,.5,.5,1);
+      position:relative;
+    }
+    .sk-fill::after {
+      content:''; position:absolute; right:0; top:0;
+      width:4px; height:100%; background:rgba(255,255,255,.35);
+      animation:shine 2.5s ease-in-out infinite;
+    }
+    @keyframes shine{ 0%,100%{opacity:0}50%{opacity:1} }
+    .sk-tags { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:11px; }
+    .sk-t {
+      background:var(--panel-bg); border:1px solid var(--panel-brd);
+      color:var(--panel-lit); font-family:'Press Start 2P',cursive;
+      font-size:5px; padding:3px 6px;
+    }
+
+    /* ============================================================
+       EXPERIENCE SECTION
+    ============================================================ */
+    #experience { background:linear-gradient(180deg,#0d0b1e 0%,#0f0d28 100%); }
+    .timeline { position:relative; padding-left:36px; }
+    .timeline::before {
+      content:''; position:absolute; left:10px; top:0; bottom:0; width:2px;
+      background:repeating-linear-gradient(180deg,
+        var(--panel-brd) 0,var(--panel-brd) 8px,transparent 8px,transparent 14px);
+    }
+    .tl-item { position:relative; margin-bottom:36px; }
+    .tl-dot {
+      position:absolute; left:-30px; top:10px; width:13px; height:13px;
+      background:var(--yellow); border:2px solid var(--bg);
+      box-shadow:0 0 12px rgba(245,200,66,.5);
+    }
+    .exp-card { background:var(--panel-bg); border:2px solid var(--panel-brd); padding:20px; box-shadow:4px 4px 0 rgba(0,0,0,.85); }
+    .exp-hd { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; flex-wrap:wrap; gap:8px; }
+    .exp-title { font-family:'Press Start 2P',cursive; font-size:9px; color:var(--panel-lit); }
+    .exp-co { font-family:'Press Start 2P',cursive; font-size:6.5px; color:var(--yellow); margin-top:4px; }
+    .exp-date {
+      font-family:'Press Start 2P',cursive; font-size:5.5px; color:var(--dim);
+      background:rgba(0,0,0,.3); padding:4px 8px; border:1px solid rgba(61,106,34,.3);
+    }
+    .exp-ul { list-style:none; margin-top:12px; display:flex; flex-direction:column; gap:8px; }
+    .exp-ul li { font-size:18px; color:var(--cream); line-height:1.5; padding-left:18px; position:relative; }
+    .exp-ul li::before { content:'▶'; position:absolute; left:0; font-size:7px; color:var(--panel-lit); top:4px; }
+
+    /* ============================================================
+       ACHIEVEMENTS SECTION
+    ============================================================ */
+    #achievements { background:linear-gradient(180deg,#0f0d28 0%,#0a0818 100%); }
+    .ach-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px;
+    }
+    .trophy {
+      background:var(--panel-bg); border:2px solid var(--panel-brd);
+      padding:26px 18px; text-align:center;
+      box-shadow:4px 4px 0 rgba(0,0,0,.85);
+      transition:transform .2s; position:relative; overflow:hidden;
+    }
+    .trophy::after {
+      content:''; position:absolute; top:-50%; left:-50%;
+      width:200%; height:200%;
+      background:radial-gradient(circle,rgba(245,200,66,.05) 0%,transparent 60%);
+      pointer-events:none;
+    }
+    .trophy:hover { transform:translateY(-4px); }
+    .trophy-ico { font-size:38px; display:block; margin-bottom:10px; }
+    .trophy-title {
+      font-family:'Press Start 2P',cursive; font-size:7px; color:var(--yellow);
+      margin-bottom:8px; line-height:1.7;
+    }
+    .trophy-org { font-size:17px; color:var(--dim); }
+    .trophy-badge {
+      display:inline-block; margin-top:10px;
+      font-family:'Press Start 2P',cursive; font-size:5.5px;
+      color:var(--panel-lit); border:1px solid var(--panel-lit); padding:3px 7px;
+    }
+
+    /* ============================================================
+       GAME SECTION
+    ============================================================ */
+    #game {
+      background:#000;
+      padding:40px 40px 40px 228px;
+    }
+    .game-hd { margin-bottom:18px; }
+    .game-title {
+      font-family:'Press Start 2P',cursive; font-size:clamp(12px,2.2vw,18px);
+      color:var(--panel-lit); display:flex; align-items:center; gap:10px;
+      margin-bottom:6px;
+    }
+    .game-sub { font-size:17px; color:var(--dim); }
+    .game-wrap {
+      position:relative; border:3px solid var(--panel-brd);
+      box-shadow:5px 5px 0 rgba(0,0,0,.85),0 0 28px rgba(126,200,80,.08);
+      line-height:0;
+    }
+    #gc {
+      display:block; width:100%; max-height:240px;
+      image-rendering: pixelated; cursor:pointer;
+    }
+    .game-ctrl {
+      display:flex; gap:18px; margin-top:10px; flex-wrap:wrap;
+    }
+    .ctrl {
+      display:flex; align-items:center; gap:5px;
+      font-family:'Press Start 2P',cursive; font-size:5.5px; color:var(--dim);
+    }
+    .kbd {
+      background:rgba(255,255,255,.08); border:1px solid var(--dim);
+      padding:3px 6px; font-size:6px; color:var(--cream); border-radius:2px;
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact { background:linear-gradient(180deg,#0a0818 0%,var(--bg) 100%); }
+    .contact-grid {
+      display:grid; grid-template-columns:1fr 1fr; gap:26px;
+    }
+    .ct-panel {
+      background:var(--panel-bg); border:2px solid var(--panel-brd);
+      padding:28px; box-shadow:5px 5px 0 rgba(0,0,0,.85);
+    }
+    .ct-title {
+      font-family:'Press Start 2P',cursive; font-size:9px; color:var(--panel-lit);
+      margin-bottom:22px; display:flex; align-items:center; gap:8px;
+    }
+    .ct-item {
+      display:flex; align-items:center; gap:12px; margin-bottom:18px;
+      padding:11px; border:1px solid rgba(61,106,34,.25);
+      transition:border-color .18s,background .18s; text-decoration:none; color:inherit;
+    }
+    .ct-item:hover { border-color:var(--panel-brd); background:rgba(126,200,80,.05); }
+    .ct-ico { font-size:22px; width:30px; text-align:center; }
+    .ct-lbl { font-family:'Press Start 2P',cursive; font-size:5.5px; color:var(--dim); margin-bottom:3px; }
+    .ct-val { font-size:18px; color:var(--cream); word-break:break-all; }
+    .ct-cta {
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      text-align:center;
+    }
+    .ct-cta-head {
+      font-family:'Press Start 2P',cursive; font-size:11px; color:var(--yellow);
+      margin-bottom:18px;
+    }
+    .ct-cta-body { font-size:20px; color:var(--cream); line-height:1.7; margin-bottom:22px; }
+    .ct-cta-sig { font-family:'Press Start 2P',cursive; font-size:6px; color:var(--dim); }
+    .ct-btns { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:26px; }
+    .ct-btn {
+      font-family:'Press Start 2P',cursive; font-size:6.5px;
+      padding:11px 18px; text-decoration:none; transition:all .2s; cursor:pointer;
+    }
+    .ct-btn.primary { background:var(--panel-lit); color:var(--bg); border:2px solid var(--panel-lit); }
+    .ct-btn.primary:hover { background:var(--yellow); border-color:var(--yellow); }
+    .ct-btn.secondary { background:transparent; color:var(--cream); border:2px solid var(--panel-brd); }
+    .ct-btn.secondary:hover { border-color:var(--panel-lit); color:var(--panel-lit); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      text-align:center; padding:18px;
+      font-family:'Press Start 2P',cursive; font-size:5.5px; color:var(--dim);
+      border-top:1px solid rgba(61,106,34,.25);
+    }
+
+    /* ============================================================
+       GLITCH EFFECT
+    ============================================================ */
+    .glitch { animation:glitch 5s infinite; }
+    @keyframes glitch {
+      0%,93%,100%{transform:none;filter:none}
+      94%{transform:translateX(-3px);filter:hue-rotate(90deg)}
+      95%{transform:translateX(3px);filter:hue-rotate(-90deg)}
+      96%{transform:none;filter:none}
+      97%{transform:translateX(-1px);filter:brightness(1.6)}
+      98%{transform:none}
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media(max-width:900px){
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:768px){
+      #nav{left:-210px;}
+      #nav.open{left:8px;}
+      #nav-tog{display:block;}
+      .sec{padding:72px 16px;}
+      #game{padding:32px 16px;}
+      .hero-quote{left:12px;bottom:120px;}
+      .hero-name-box{right:10px;top:48px;}
+      .proj-grid{grid-template-columns:1fr;}
+      .sk-grid{grid-template-columns:1fr;}
+      .ach-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+     BOOT SCREEN
+================================================================ -->
+<div id="boot">
+  <div class="boot-wrap">
+    <div class="boot-logo">▶ SAGAR.EXE</div>
+    <div id="boot-lines"></div>
+    <div id="boot-press">▶ PRESS ANY KEY TO CONTINUE</div>
+  </div>
+  <button id="boot-skip" onclick="skipBoot()">SKIP ▶▶</button>
+</div>
+
+<!-- ================================================================
+     MAIN PORTFOLIO
+================================================================ -->
+<div id="portfolio">
+
+  <!-- Mobile nav toggle -->
+  <button id="nav-tog" onclick="toggleNav()">☰</button>
+
+  <!-- ====== NAV PANEL ====== -->
+  <nav id="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="nav-topbar">
+        <div class="nav-sig">
+          <span style="height:4px"></span>
+          <span style="height:7px"></span>
+          <span style="height:10px"></span>
+          <span style="height:13px"></span>
+        </div>
+        <span class="nav-mail">📨</span>
+        <div class="nav-bat" style="margin-left:auto">
+          <div class="bat-shell"><div class="bat-fill"></div></div>
+        </div>
+      </div>
+      <ul class="nav-items" id="nav-list">
+        <li class="nav-item sel" onclick="goTo('hero')"    data-s="hero">
+          <span class="ni-cur">▶</span><span class="ni-ico">🔍</span>EXPLORE
+        </li>
+        <li class="nav-item"     onclick="goTo('about')"   data-s="about">
+          <span class="ni-cur">▶</span><span class="ni-ico">👤</span>ABOUT
+        </li>
+        <li class="nav-item"     onclick="goTo('projects')" data-s="projects">
+          <span class="ni-cur">▶</span><span class="ni-ico">📁</span>PROJECTS
+        </li>
+        <li class="nav-item"     onclick="goTo('skills')"  data-s="skills">
+          <span class="ni-cur">▶</span><span class="ni-ico">📊</span>SKILLS
+        </li>
+        <li class="nav-item"     onclick="goTo('experience')" data-s="experience">
+          <span class="ni-cur">▶</span><span class="ni-ico">💼</span>XP
+        </li>
+        <li class="nav-item"     onclick="goTo('achievements')" data-s="achievements">
+          <span class="ni-cur">▶</span><span class="ni-ico">🏆</span>ACHIEVEMENTS
+        </li>
+        <li class="nav-item"     onclick="goTo('game')"    data-s="game">
+          <span class="ni-cur">▶</span><span class="ni-ico">🎮</span>PLAY
+        </li>
+        <li class="nav-item"     onclick="goTo('contact')" data-s="contact">
+          <span class="ni-cur">▶</span><span class="ni-ico">✉️</span>CONTACT
+        </li>
+      </ul>
+      <div class="nav-cta" onclick="goTo('contact')">LET'S BUILD &gt;&gt;</div>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section id="hero" aria-label="Hero">
+    <canvas id="hc"></canvas>
+    <div class="hero-ui">
+
+      <!-- HUD top bar -->
+      <div class="hud-bar">
+        <div class="hud-sigs">
+          <div class="hud-s" style="height:5px"></div>
+          <div class="hud-s" style="height:8px"></div>
+          <div class="hud-s" style="height:11px"></div>
+          <div class="hud-s" style="height:14px"></div>
+          <div class="hud-s" style="height:17px;opacity:.35"></div>
+        </div>
+        <div class="hud-center">SAGAR.EXE &nbsp; v2026</div>
+        <div class="hud-right">
+          <div class="hud-sigs">
+            <div class="hud-s" style="height:5px"></div>
+            <div class="hud-s" style="height:8px"></div>
+            <div class="hud-s" style="height:11px"></div>
+            <div class="hud-s" style="height:14px"></div>
+          </div>
+          <div class="hud-bat-wrap">
+            <div class="hud-bat"><div class="hud-bat-f"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Name box -->
+      <div class="hero-name-box">
+        <span class="hero-arrow">▶</span>
+        <div class="hero-name glitch">SAGAR</div>
+        <div class="hero-tag">
+          AI<span class="hero-dot">◆</span>DATA<span class="hero-dot">◆</span>CODING<span class="hero-dot">◆</span>IDEAS
+        </div>
+      </div>
+
+      <!-- Quote -->
+      <div class="hero-quote">
+        <p>"Small steps.<br>Big dreams."</p>
+        <div class="hero-quote-sig">— S.M</div>
+        <div class="hero-quote-arr">▼</div>
+      </div>
+
+      <!-- Press any key -->
+      <a href="#about" class="hero-pkey">▶ PRESS ANY KEY</a>
+
+      <!-- Scroll hint -->
+      <div class="hero-scroll"><span>SCROLL</span><span>▼</span></div>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT ====== -->
+  <section id="about" class="sec" aria-label="About">
+    <div class="sec-hd rv">
+      <h1 class="sec-title">ABOUT</h1>
+      <div class="sec-sub">// PLAYER PROFILE</div>
+    </div>
+    <div class="px-div rv"></div>
+    <div class="about-grid">
+      <!-- Character card -->
+      <div class="char-card rv">
+        <div class="char-portrait">
+          <canvas id="portrait-canvas" width="186" height="186"></canvas>
+        </div>
+        <div class="char-name">SAGAR.M</div>
+        <div class="char-cls">★ DATA ENGINEER<br>AI DEVELOPER ★</div>
+        <div class="stat-r"><span>CLASS</span><span>CS ENGINEER</span></div>
+        <div class="stat-r"><span>LEVEL</span><span>4TH YEAR</span></div>
+        <div class="stat-r"><span>GUILD</span><span>JAIN CEE</span></div>
+        <div class="stat-r"><span>EXP</span><span>4 MONTHS</span></div>
+        <div class="stat-r"><span>LOCATION</span><span>INDIA</span></div>
+        <div class="stat-r"><span>STATUS</span><span style="color:var(--panel-lit)">ACTIVE</span></div>
+      </div>
+
+      <!-- Bio col -->
+      <div class="about-col">
+        <div class="panel rv">
+          <div class="panel-title">// PROFILE.TXT</div>
+          <p>Computer Science engineering graduate with hands-on experience in Python, SQL, data analytics, machine learning, and AI applications.</p>
+          <p>Skilled in data preprocessing, exploratory analysis, feature engineering, financial data analysis, and dashboard development — with project experience spanning quantitative research, retrieval-augmented generation (RAG) systems, and computer vision.</p>
+          <p>Seeking to apply analytical and programming skills to real-world engineering and technology problems.</p>
+        </div>
+        <div class="panel rv">
+          <div class="panel-title">// EDUCATION.LOG</div>
+          <div class="edu-name">
+            <span class="edu-badge">LEVEL UP</span>
+            B.E. COMPUTER SCIENCE
+          </div>
+          <div class="edu-detail">Jain College of Engineering and Technology</div>
+          <div class="edu-yr">2022 — 2026 &nbsp;|&nbsp; Engineering in Computer Science &amp; Engineering</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PROJECTS ====== -->
+  <section id="projects" class="sec" aria-label="Projects">
+    <div class="sec-hd rv">
+      <h2 class="sec-title">PROJECTS</h2>
+      <div class="sec-sub">// ACTIVE MISSIONS</div>
+    </div>
+    <div class="px-div rv"></div>
+    <div class="proj-grid">
+
+      <!-- QuantLab AI -->
+      <div class="mc rv">
+        <div class="mc-hd">
+          <div>
+            <div class="mc-id">MISSION // 01</div>
+            <div class="mc-name">QUANTLAB AI</div>
+          </div>
+          <div class="mc-status">ACTIVE</div>
+        </div>
+        <div class="mc-body">
+          <div class="mc-sub">AI-POWERED QUANT RESEARCH PLATFORM</div>
+          <div class="mc-desc">Python-based platform for financial market data analysis using quantitative research methods with interactive dashboards.</div>
+          <ul class="mc-ul">
+            <li>Financial market data analysis using Pandas, NumPy, DuckDB</li>
+            <li>Analytical features: momentum, volatility, RSI, liquidity</li>
+            <li>Factor performance evaluation using statistical metrics &amp; backtesting</li>
+            <li>Interactive Plotly &amp; Streamlit dashboards</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Pandas</span>
+            <span class="tag">NumPy</span><span class="tag">DuckDB</span>
+            <span class="tag">Plotly</span><span class="tag">Streamlit</span>
+          </div>
+          <div class="mc-links">
+            <a href="https://github.com/Sagar-Mulakoppadda" target="_blank" rel="noopener" class="mc-link gh">⟨/⟩ GITHUB</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enterprise KI Platform -->
+      <div class="mc rv">
+        <div class="mc-hd">
+          <div>
+            <div class="mc-id">MISSION // 02</div>
+            <div class="mc-name">ENTERPRISE KI PLATFORM</div>
+          </div>
+          <div class="mc-status">IN PROGRESS</div>
+        </div>
+        <div class="mc-body">
+          <div class="mc-sub">ENTERPRISE KNOWLEDGE INTELLIGENCE PLATFORM</div>
+          <div class="mc-desc">RAG platform enabling source-grounded search across PDF and DOCX business documents with enterprise security.</div>
+          <ul class="mc-ul">
+            <li>Ingestion pipelines: semantic chunking, embeddings, vector search, hybrid retrieval, reranking</li>
+            <li>RBAC, document permissions, hallucination safeguards</li>
+            <li>RAG evaluation framework: MRR, relevance, faithfulness metrics</li>
+            <li>Deployed via FastAPI and Docker</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">RAG</span>
+            <span class="tag">FastAPI</span><span class="tag">Docker</span>
+            <span class="tag">Vector DB</span><span class="tag">Gen AI</span>
+          </div>
+          <div class="mc-links">
+            <a href="https://github.com/Sagar-Mulakoppadda" target="_blank" rel="noopener" class="mc-link gh">⟨/⟩ GITHUB</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AgriSakhi -->
+      <div class="mc rv">
+        <div class="mc-hd">
+          <div>
+            <div class="mc-id">MISSION // 03</div>
+            <div class="mc-name">AGRISAKHI</div>
+          </div>
+          <div class="mc-status">COMPLETE</div>
+        </div>
+        <div class="mc-body">
+          <div class="mc-sub">SMART CROP DISEASE DETECTION SYSTEM</div>
+          <div class="mc-desc">Computer vision system for crop disease and weed detection using agricultural image datasets with AI-assisted monitoring.</div>
+          <ul class="mc-ul">
+            <li>Image preprocessing and deep learning classification pipelines</li>
+            <li>AI-assisted crop disease and weed detection from images</li>
+            <li>Full-stack: React.js + Next.js + TypeScript frontend</li>
+            <li>Streamlit ML interface + Firebase backend</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Computer Vision</span><span class="tag">Deep Learning</span>
+            <span class="tag">React.js</span><span class="tag">Next.js</span>
+            <span class="tag">TypeScript</span><span class="tag">Firebase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gym Management System -->
+      <div class="mc rv">
+        <div class="mc-hd">
+          <div>
+            <div class="mc-id">MISSION // 04</div>
+            <div class="mc-name">GYM MANAGEMENT SYSTEM</div>
+          </div>
+          <div class="mc-status">DEPLOYED</div>
+        </div>
+        <div class="mc-body">
+          <div class="mc-sub">FREELANCE — MANAGEMENT ANALYTICS PLATFORM</div>
+          <div class="mc-desc">Full management and analytics platform for tracking gym registrations, attendance, memberships, and revenue.</div>
+          <ul class="mc-ul">
+            <li>Dashboards and reports for operational KPIs and business trends</li>
+            <li>Revenue tracking and customer engagement analytics</li>
+            <li>Worked directly with client to gather and translate requirements</li>
+            <li>Delivered data-driven features aligned with business needs</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Analytics</span><span class="tag">Dashboard</span>
+            <span class="tag">Data Viz</span><span class="tag">Freelance</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== SKILLS ====== -->
+  <section id="skills" class="sec" aria-label="Skills">
+    <div class="sec-hd rv">
+      <h2 class="sec-title">SKILLS</h2>
+      <div class="sec-sub">// STAT SHEET</div>
+    </div>
+    <div class="px-div rv"></div>
+    <div class="sk-grid">
+
+      <div class="sk-cat rv">
+        <div class="sk-cat-title">LANGUAGES</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-lbl"><span>Python</span><span>★★★★★</span></div>
+          <div class="sk-track"><div class="sk-fill" data-w="92"></div></div>
+        </div>
+        <div class="sk-bar-wrap">
+          <div class="sk-lbl"><span>SQL</span><span>★★★★☆</span></div>
+          <div class="sk-track"><div class="sk-fill" data-w="82"></div></div>
+        </div>
+        <div class="sk-bar-wrap">
+          <div class="sk-lbl"><span>Java</span><span>★★★☆☆</span></div>
+          <div class="sk-track"><div class="sk-fill" data-w="60"></div></div>
+        </div>
+      </div>
+
+      <div class="sk-cat rv">
+        <div class="sk-cat-title">DATA ANALYTICS</div>
+        <div class="sk-tags">
+          <span class="sk-t">PANDAS</span><span class="sk-t">NUMPY</span>
+          <span class="sk-t">EXCEL</span><span class="sk-t">DATA CLEANING</span>
+          <span class="sk-t">EDA</span><span class="sk-t">STATISTICAL ANALYSIS</span>
+        </div>
+        <div class="sk-bar-wrap">
+          <div class="sk-lbl"><span>Data Analysis</span><span>★★★★★</span></div>
+          <div class="sk-track"><div class="sk-fill" data-w="90"></div></div>
+        </div>
+      </div>
+
+      <div class="sk-cat rv">
+        <div class="sk-cat-title">DATA VISUALIZATION</div>
+        <div class="sk-tags">
+          <span class="sk-t">POWER BI</span><span class="sk-t">MATPLOTLIB</span>
+          <span class="sk-t">SEABORN</span><span class="sk-t">PLOTLY</span>
+          <span class="sk-t">DASHBOARD DEV</span>
+        </div>
+        <div class="sk-bar-wrap">
+          <div class="sk-lbl"><span>Visualization</span><span>★★★★☆</span></div>
+          <div class="sk-track"><div class="sk-fill" data-w="80"></div></div>
+        </div>
+      </div>
+
+      <div class="sk-cat rv">
+        <div class="sk-cat-title">MACHINE LEARNING</div>
+        <div class="sk-tags">
+          <span class="sk-t">SCIKIT-LEARN</span>
+          <span class="sk-t">FEATURE ENGINEERING</span>
+          <span class="sk-t">TIME SERIES FORECASTING</span>
+        </div>
+        <div class="sk-bar-wrap">
+          <div class="sk-lbl"><span>ML Engineering</span><span>★★★★☆</span></div>
+          <div class="sk-track"><div class="sk-fill" data-w="78"></div></div>
+        </div>
+      </div>
+
+      <div class="sk-cat rv">
+        <div class="sk-cat-title">AI / ML</div>
+        <div class="sk-tags">
+          <span class="sk-t">GENERATIVE AI</span><span class="sk-t">RAG</span>
+          <span class="sk-t">COMPUTER VISION</span><span class="sk-t">DEEP LEARNING</span>
+        </div>
+        <div class="sk-bar-wrap">
+          <div class="sk-lbl"><span>AI Development</span><span>★★★★☆</span></div>
+          <div class="sk-track"><div class="sk-fill" data-w="76"></div></div>
+        </div>
+      </div>
+
+      <div class="sk-cat rv">
+        <div class="sk-cat-title">DATABASES &amp; TOOLS</div>
+        <div class="sk-tags">
+          <span class="sk-t">POSTGRESQL</span><span class="sk-t">DUCKDB</span>
+          <span class="sk-t">FIREBASE</span><span class="sk-t">GIT</span>
+          <span class="sk-t">GITHUB</span><span class="sk-t">STREAMLIT</span>
+        </div>
+        <div class="sk-bar-wrap">
+          <div class="sk-lbl"><span>Dev Tools</span><span>★★★★☆</span></div>
+          <div class="sk-track"><div class="sk-fill" data-w="82"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====== EXPERIENCE ====== -->
+  <section id="experience" class="sec" aria-label="Experience">
+    <div class="sec-hd rv">
+      <h2 class="sec-title">EXPERIENCE</h2>
+      <div class="sec-sub">// CAMPAIGN HISTORY</div>
+    </div>
+    <div class="px-div rv"></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="exp-card rv">
+          <div class="exp-hd">
+            <div>
+              <div class="exp-title">DATA SCIENCE INTERN</div>
+              <div class="exp-co">Dyashin Technosoft Pvt. Ltd.</div>
+            </div>
+            <div class="exp-date">FEB 2026 — MAY 2026</div>
+          </div>
+          <ul class="exp-ul">
+            <li>Performed data preprocessing and exploratory data analysis using Python and Pandas to prepare datasets for machine learning workflows.</li>
+            <li>Analyzed datasets to support data-driven insights and machine learning tasks.</li>
+            <li>Collaborated with the data science team on end-to-end workflows, gaining hands-on experience across the analysis-to-modeling pipeline.</li>
+          </ul>
+          <div class="tags" style="margin-top:12px">
+            <span class="tag">Python</span><span class="tag">Pandas</span>
+            <span class="tag">EDA</span><span class="tag">ML Workflows</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ACHIEVEMENTS ====== -->
+  <section id="achievements" class="sec" aria-label="Achievements">
+    <div class="sec-hd rv">
+      <h2 class="sec-title">ACHIEVEMENTS</h2>
+      <div class="sec-sub">// TROPHY CABINET</div>
+    </div>
+    <div class="px-div rv"></div>
+    <div class="ach-grid">
+      <div class="trophy rv">
+        <span class="trophy-ico">🏅</span>
+        <div class="trophy-title">PYTHON PROGRAMMING</div>
+        <div class="trophy-org">IIT Bombay</div>
+        <span class="trophy-badge">CERTIFIED</span>
+      </div>
+      <div class="trophy rv">
+        <span class="trophy-ico">📊</span>
+        <div class="trophy-title">DATA ANALYTICS JOB SIMULATION</div>
+        <div class="trophy-org">Deloitte</div>
+        <span class="trophy-badge">CERTIFIED</span>
+      </div>
+      <div class="trophy rv">
+        <span class="trophy-ico">💾</span>
+        <div class="trophy-title">SQL CERTIFICATION</div>
+        <div class="trophy-org">HackerRank</div>
+        <span class="trophy-badge">CERTIFIED</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== GAME ====== -->
+  <section id="game" aria-label="Mini game">
+    <div class="game-hd">
+      <div class="game-title">🎮 MINI GAME</div>
+      <div class="game-sub">// TAKE A BREAK — RUN THE WORLD</div>
+    </div>
+    <div class="game-wrap">
+      <canvas id="gc" width="900" height="220" title="Click or press SPACE to jump"></canvas>
+    </div>
+    <div class="game-ctrl">
+      <div class="ctrl"><span class="kbd">SPACE</span>&nbsp;/&nbsp;<span class="kbd">↑</span>&nbsp;jump</div>
+      <div class="ctrl"><span class="kbd">TAP</span>&nbsp;on mobile</div>
+      <div class="ctrl">Double-jump supported</div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="contact" class="sec" aria-label="Contact">
+    <div class="sec-hd rv">
+      <h2 class="sec-title">CONTACT</h2>
+      <div class="sec-sub">// OPEN COMMS</div>
+    </div>
+    <div class="px-div rv"></div>
+    <div class="contact-grid">
+
+      <div class="ct-panel rv">
+        <div class="ct-title">📡 SIGNAL FOUND</div>
+        <a href="mailto:sagarmulakoppadda@gmail.com" class="ct-item">
+          <span class="ct-ico">✉️</span>
+          <div><div class="ct-lbl">EMAIL</div><div class="ct-val">sagarmulakoppadda@gmail.com</div></div>
+        </a>
+        <a href="tel:+918904371635" class="ct-item">
+          <span class="ct-ico">📱</span>
+          <div><div class="ct-lbl">PHONE</div><div class="ct-val">+91 8904371635</div></div>
+        </a>
+        <a href="https://github.com/Sagar-Mulakoppadda" target="_blank" rel="noopener" class="ct-item">
+          <span class="ct-ico" style="font-family:'Share Tech Mono',monospace;font-size:16px">&lt;/&gt;</span>
+          <div><div class="ct-lbl">GITHUB</div><div class="ct-val">Sagar-Mulakoppadda</div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/sagar-m-86637237b/" target="_blank" rel="noopener" class="ct-item">
+          <span class="ct-ico">🔗</span>
+          <div><div class="ct-lbl">LINKEDIN</div><div class="ct-val">sagar-m-86637237b</div></div>
+        </a>
+      </div>
+
+      <div class="ct-panel ct-cta rv">
+        <div class="ct-cta-head">READY TO BUILD?</div>
+        <div class="ct-cta-body">
+          Open to opportunities in data science, AI/ML, and full-stack engineering.<br>Let's build something great together.
+        </div>
+        <div class="ct-cta-sig">"Small steps. Big dreams." — S.M</div>
+        <div class="ct-btns">
+          <a href="mailto:sagarmulakoppadda@gmail.com" class="ct-btn primary">✉ SEND MESSAGE</a>
+          <a href="https://github.com/Sagar-Mulakoppadda" target="_blank" rel="noopener" class="ct-btn secondary">&lt;/&gt; VIEW GITHUB</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="footer">
+    SAGAR M MULAKOPPADDA &nbsp;◆&nbsp; 2026 &nbsp;◆&nbsp; BUILT WITH ♥ AND PIXELS
+  </div>
+
+</div><!-- /#portfolio -->
+
+<script>
+/* ================================================================
+   BOOT SEQUENCE
+================================================================ */
+const BOOT_LINES = [
+  {t:'INITIALIZING SAGAR.EXE...',       delay:150,  cls:''},
+  {t:'CHECKING HARDWARE........... OK', delay:380,  cls:'ok'},
+  {t:'LOADING BIOS................ OK', delay:560,  cls:'ok'},
+  {t:'',                                delay:680,  cls:''},
+  {t:'> LOADING PLAYER PROFILE...',     delay:780,  cls:''},
+  {t:'  ✓ NAME  : SAGAR M MULAKOPPADDA',delay:1050, cls:'ok'},
+  {t:'  ✓ CLASS : CS ENGINEER / AI DEV',delay:1320, cls:'ok'},
+  {t:'  ✓ LEVEL : 4TH YEAR',            delay:1540, cls:'ok'},
+  {t:'  ✓ STATUS: ACTIVE',              delay:1740, cls:'ok'},
+  {t:'',                                delay:1870, cls:''},
+  {t:'> LOADING SKILLS...',             delay:1970, cls:''},
+  {t:'  ✓ PYTHON......... [■■■■■] 92%', delay:2200, cls:'ok'},
+  {t:'  ✓ DATA ANALYTICS [■■■■■] 90%',  delay:2400, cls:'ok'},
+  {t:'  ✓ MACHINE LEARN. [■■■■□] 78%',  delay:2600, cls:'ok'},
+  {t:'  ✓ GENERATIVE AI. [■■■■□] 76%',  delay:2800, cls:'ok'},
+  {t:'  ✓ COMPUTER VISION [■■■□□] 72%', delay:3000, cls:'ok'},
+  {t:'',                                delay:3120, cls:''},
+  {t:'> LOADING MISSIONS...',           delay:3220, cls:''},
+  {t:'  ✓ QUANTLAB AI............. FOUND',          delay:3450, cls:'ok'},
+  {t:'  ✓ ENTERPRISE KI PLATFORM... FOUND',         delay:3650, cls:'ok'},
+  {t:'  ✓ AGRISAKHI................ FOUND',         delay:3850, cls:'ok'},
+  {t:'  ✓ GYM MANAGEMENT SYSTEM.... FOUND',         delay:4050, cls:'ok'},
+  {t:'',                                delay:4170, cls:''},
+  {t:'> ESTABLISHING SIGNAL...',        delay:4270, cls:''},
+  {t:'  STRENGTH: ████░ 85%',          delay:4550, cls:'ok'},
+  {t:'',                                delay:4680, cls:''},
+  {t:'════════════════════════════════', delay:4820, cls:'head'},
+  {t:'  ★  SYSTEM READY.  WELCOME.  ★', delay:5100, cls:'head'},
+  {t:'════════════════════════════════', delay:5350, cls:'head'},
+];
+
+let bootDone = false, bootSkipped = false;
+
+(function runBoot(){
+  const box = document.getElementById('boot-lines');
+  const press = document.getElementById('boot-press');
+  BOOT_LINES.forEach((line, i) => {
+    setTimeout(() => {
+      if (bootSkipped) return;
+      const el = document.createElement('div');
+      el.className = 'bl ' + (line.cls||'');
+      el.textContent = line.t || '\u00A0';
+      box.appendChild(el);
+      if (i === BOOT_LINES.length - 1) {
+        setTimeout(() => { if (!bootSkipped){ bootDone=true; press.style.display='block'; } }, 500);
+      }
+    }, line.delay);
+  });
+})();
+
+function endBoot(){
+  if (bootSkipped) return;
+  bootSkipped = true;
+  const boot = document.getElementById('boot');
+  const pf   = document.getElementById('portfolio');
+  boot.style.transition = 'opacity .65s ease';
+  boot.style.opacity = '0';
+  setTimeout(() => {
+    boot.style.display = 'none';
+    pf.style.display = 'block';
+    initPortfolio();
+  }, 700);
+}
+function skipBoot(){ bootDone = true; endBoot(); }
+
+document.addEventListener('keydown', () => { if (bootDone) endBoot(); });
+document.addEventListener('click',   (e) => { if (e.target.id !== 'boot-skip' && bootDone) endBoot(); });
+document.addEventListener('touchend', () => { if (bootDone) endBoot(); });
+
+/* ================================================================
+   PORTFOLIO INIT
+================================================================ */
+function initPortfolio(){
+  initHero();
+  initPortrait();
+  initNav();
+  initReveal();
+  initSkillBars();
+  initGame();
+}
+
+/* ================================================================
+   HERO CANVAS
+================================================================ */
+function initHero(){
+  const canvas = document.getElementById('hc');
+  const ctx = canvas.getContext('2d');
+  let W, H, stars=[], clouds=[];
+  let falconX=-100, falconY=80, falconOn=false, falconCd=0;
+  let bgOff=0, t=0;
+
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    stars  = makeStars();
+    clouds = makeClouds();
+  }
+  function makeStars(){
+    const arr=[], n = Math.max(60, Math.floor(W*H/4000));
+    for(let i=0;i<n;i++) arr.push({
+      x:Math.random()*W, y:Math.random()*H*0.66,
+      r:Math.random()*1.4+0.3,
+      ph:Math.random()*Math.PI*2, sp:Math.random()*.025+.008
+    });
+    return arr;
+  }
+  function makeClouds(){
+    const arr=[];
+    for(let i=0;i<6;i++) arr.push({
+      x:Math.random()*W, y:50+Math.random()*H*.28,
+      w:50+Math.random()*70, sp:.18+Math.random()*.22,
+      a:.22+Math.random()*.2
+    });
+    return arr;
+  }
+
+  /* --- Draw helpers --- */
+  function sky(){
+    const g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,   '#0d0b1e');
+    g.addColorStop(.28, '#1a1535');
+    g.addColorStop(.52, '#2d1b5e');
+    g.addColorStop(.68, '#5c2d5e');
+    g.addColorStop(.80, '#9c4a2a');
+    g.addColorStop(.91, '#c45c1a');
+    g.addColorStop(1,   '#e87008');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  }
+
+  function drawStars(){
+    for(const s of stars){
+      const a=.45+.55*Math.sin(t*s.sp+s.ph);
+      ctx.fillStyle=`rgba(255,255,230,${a})`;
+      ctx.fillRect(s.x,s.y,s.r*2,s.r*2);
+    }
+  }
+
+  function drawMoon(){
+    const mx=W*.82, my=H*.11;
+    /* glow */
+    const g=ctx.createRadialGradient(mx,my,0,mx,my,55);
+    g.addColorStop(0,'rgba(210,200,255,.18)');
+    g.addColorStop(1,'rgba(210,200,255,0)');
+    ctx.fillStyle=g; ctx.fillRect(mx-55,my-55,110,110);
+    /* moon disc */
+    ctx.fillStyle='#b8b0d0';
+    ctx.beginPath(); ctx.arc(mx,my,26,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#9a9090';
+    ctx.beginPath(); ctx.arc(mx-7,my-4,5,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(mx+9,my+7,4,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(mx-2,my+11,3,0,Math.PI*2); ctx.fill();
+  }
+
+  function drawWorldMap(){
+    const ox=W*.68, oy=28;
+    ctx.fillStyle='rgba(190,190,255,.18)';
+    const pts=[
+      [0,10],[5,8],[10,6],[15,8],[20,10],[25,12],[30,10],[35,8],[40,10],[45,12],[50,10],[55,8],
+      [0,18],[5,16],[10,14],[15,16],[20,18],[25,20],[30,18],[35,16],[40,18],[45,20],[50,18],
+      [0,26],[5,24],[10,22],[15,24],[20,26],[25,28],[30,26],[35,24],[40,26],
+      [60,10],[65,8],[70,6],[75,8],[80,10],[85,12],[90,10],[95,8],[100,10],
+      [60,18],[65,16],[70,14],[75,16],[80,18],[85,20],[90,18],
+    ];
+    for(const [dx,dy] of pts) ctx.fillRect(ox+dx*1.3, oy+dy*1.15, 4, 4);
+  }
+
+  function drawClouds(){
+    for(const c of clouds){
+      c.x -= c.sp;
+      if(c.x + c.w + 22 < 0) c.x = W + 30;
+      ctx.save(); ctx.globalAlpha=c.a; ctx.fillStyle='rgba(180,155,200,1)';
+      const {x,y,w}=c;
+      ctx.fillRect(x,y,w,8);
+      ctx.fillRect(x-8,y+8,w+16,8);
+      ctx.fillRect(x-2,y-8,w*.55,8);
+      ctx.restore();
+    }
+  }
+
+  function drawSun(){
+    const sx=W*.27, sy=H*.79;
+    const p=1+.018*Math.sin(t*.55);
+    const g=ctx.createRadialGradient(sx,sy,0,sx,sy,72*p);
+    g.addColorStop(0,'rgba(240,150,20,.85)');
+    g.addColorStop(.35,'rgba(210,90,10,.4)');
+    g.addColorStop(1,'rgba(180,50,5,0)');
+    ctx.fillStyle=g; ctx.fillRect(sx-75,sy-75,150,150);
+    ctx.fillStyle='#f0a018';
+    ctx.beginPath(); ctx.arc(sx,sy,36*p,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#ffcf40';
+    ctx.beginPath(); ctx.arc(sx-4,sy-4,12,0,Math.PI*2); ctx.fill();
+  }
+
+  function drawWater(){
+    const wy=H*.79;
+    const g=ctx.createLinearGradient(0,wy,0,H);
+    g.addColorStop(0,'#18083a'); g.addColorStop(1,'#0c0320');
+    ctx.fillStyle=g; ctx.fillRect(0,wy,W,H-wy);
+    /* sun shimmer */
+    ctx.save(); ctx.globalAlpha=.38+.1*Math.sin(t*.8);
+    for(let i=0;i<9;i++){
+      const rw=7-i*.5, rx=W*.27-rw/2+Math.sin(t+i)*.4;
+      const ry=wy+i*(H-wy)/9;
+      const g2=ctx.createLinearGradient(0,ry,0,ry+18);
+      g2.addColorStop(0,'rgba(240,155,20,.7)'); g2.addColorStop(1,'rgba(240,155,20,0)');
+      ctx.fillStyle=g2; ctx.fillRect(rx,ry,rw,(H-wy)/9);
+    }
+    ctx.restore();
+    /* shimmer lines */
+    ctx.strokeStyle='rgba(255,255,255,.06)'; ctx.lineWidth=1;
+    for(let i=0;i<5;i++){
+      const ly=wy+22+i*18, lx=Math.sin(t*.7+i)*8;
+      ctx.beginPath(); ctx.moveTo(lx+10,ly); ctx.lineTo(lx+70+i*8,ly); ctx.stroke();
+    }
+  }
+
+  function drawBridge(){
+    const by=H*.79;
+    ctx.fillStyle='#160825'; ctx.fillRect(0,by-9,W*.48,9);
+    ctx.fillStyle='#201238';
+    ctx.fillRect(W*.17,by-55,8,55); ctx.fillRect(W*.32,by-55,8,55);
+    ctx.strokeStyle='rgba(60,30,100,.55)'; ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(W*.17+4,by-55);
+    ctx.quadraticCurveTo(W*.245,by-22,W*.32+4,by-55);
+    ctx.stroke();
+  }
+
+  function drawBuildings(){
+    const gy=H*.79;
+    const blds=[
+      {x:0,w:38,h:58},{x:33,w:28,h:88},{x:56,w:46,h:48},
+      {x:98,w:32,h:108},{x:126,w:22,h:68},{x:144,w:38,h:128},
+      {x:178,w:28,h:78},
+      {x:W-190,w:32,h:68},{x:W-158,w:22,h:98},{x:W-136,w:46,h:58},
+      {x:W-90,w:32,h:88},{x:W-58,w:36,h:68},{x:W-26,w:28,h:48},
+    ];
+    for(const b of blds){
+      ctx.fillStyle='#090418'; ctx.fillRect(b.x,gy-b.h,b.w,b.h);
+      const cols=Math.floor(b.w/10), rows=Math.floor(b.h/15);
+      for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+        if(Math.sin(b.x*3.7+r*11+c*7+t*.1)>-.1){
+          const a=.35+.35*Math.sin(t*.25+r+c+b.x*.05);
+          ctx.fillStyle=`rgba(210,165,55,${a})`;
+          ctx.fillRect(b.x+c*10+2,gy-b.h+r*15+4,6,8);
+        }
+      }
+    }
+  }
+
+  function drawTower(){
+    const tx=W*.72, ty=H*.17, th=H*.57, tw2=24;
+    ctx.fillStyle='#120820';
+    ctx.beginPath();
+    ctx.moveTo(tx-3,ty); ctx.lineTo(tx+3,ty);
+    ctx.lineTo(tx+tw2,ty+th); ctx.lineTo(tx-tw2,ty+th);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='#1e0f32'; ctx.lineWidth=1;
+    for(let i=1;i<9;i++){
+      const y=ty+th*i/9, hw=tw2*i/9+1;
+      ctx.beginPath(); ctx.moveTo(tx-hw,y); ctx.lineTo(tx+hw,y); ctx.stroke();
+    }
+    /* cross braces */
+    for(let i=0;i<4;i++){
+      const y0=ty+th*i/4, y1=ty+th*(i+1)/4;
+      const hw0=tw2*i/4+1, hw1=tw2*(i+1)/4+1;
+      ctx.beginPath(); ctx.moveTo(tx-hw0,y0); ctx.lineTo(tx+hw1,y1); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tx+hw0,y0); ctx.lineTo(tx-hw1,y1); ctx.stroke();
+    }
+    /* lights */
+    const blink=Math.sin(t*3.2)>0;
+    ctx.fillStyle=blink?'#ff6020':'#bb3808';
+    ctx.fillRect(tx-2.5,ty-7,5,8);
+    ctx.fillRect(tx-3,ty+th*.28,6,6);
+    ctx.fillStyle=blink?'rgba(255,96,32,.3)':'rgba(0,0,0,0)';
+    ctx.beginPath(); ctx.arc(tx,ty-3,14,0,Math.PI*2); ctx.fill();
+  }
+
+  function drawPalms(){
+    const palms=[{x:W*.87,h:115},{x:W*.94,h:98}];
+    for(const p of palms){
+      const gy=H*.79;
+      ctx.strokeStyle='#180a04'; ctx.lineWidth=5;
+      ctx.beginPath(); ctx.moveTo(p.x,gy);
+      ctx.quadraticCurveTo(p.x-9,gy-p.h*.5,p.x+6,gy-p.h); ctx.stroke();
+      const tx=p.x+6, ty=gy-p.h;
+      const fronds=[[-28,12],[-18,-4],[-8,-14],[10,-14],[22,-4],[30,12]];
+      ctx.strokeStyle='#0a180a'; ctx.lineWidth=2.5;
+      for(const [dx,dy] of fronds){
+        ctx.beginPath(); ctx.moveTo(tx,ty);
+        ctx.quadraticCurveTo(tx+dx*.5,ty+dy*.5-18,tx+dx,ty+dy); ctx.stroke();
+      }
+    }
+  }
+
+  function drawGround(){
+    const gy=H*.79;
+    ctx.fillStyle='#180a28'; ctx.fillRect(0,gy,W,14);
+    ctx.fillStyle='#241436';
+    const tw=38; const off=bgOff%tw;
+    for(let x=-off;x<W;x+=tw) ctx.fillRect(x,gy+2,tw-2,10);
+  }
+
+  /* Pixel runner at bottom left (small hero character) */
+  function drawRunner(){
+    const gy=H*.79;
+    const rx=62, ry=gy-42;
+    const f=Math.floor(t*7)%4;
+    const s=3.5;
+    function px(dx,dy,col){ ctx.fillStyle=col; ctx.fillRect(rx+dx*s,ry+dy*s,s,s); }
+    /* Voluminous curly black hair */
+    const hc='#150c06';
+    for(let i=-2;i<=5;i++) px(i,-5,hc);
+    for(let i=-3;i<=6;i++){px(i,-4,hc);px(i,-3,hc);}
+    px(-4,-3,hc); px(7,-3,hc);
+    /* Head & beard */
+    const sk='#c8825c';
+    for(let i=-2;i<=5;i++) for(let j=-2;j<=2;j++) px(i,j,sk);
+    /* Sunglasses */
+    for(let i=-1;i<=1;i++) px(i,-1,'#0f1420');
+    for(let i=3;i<=5;i++) px(i,-1,'#0f1420');
+    px(2,-1,'#444');
+    /* Beard/Goatee */
+    px(1,2,'#1a100a'); px(2,2,'#1a100a'); px(1,3,'#1a100a'); px(2,3,'#1a1a1a');
+    /* White T-shirt & Bag strap */
+    for(let i=-3;i<=6;i++){ px(i,3,'#f0ede6'); px(i,4,'#e6e0d4'); px(i,5,'#ded8cb'); }
+    px(-1,3,'#1a1820'); px(0,4,'#1a1820'); px(1,5,'#1a1820'); // Cross-body strap
+    /* Silver chain necklace */
+    px(2,3,'#d0d0d8');
+    /* Arms & watch */
+    px(-4,4,sk); px(7,4,sk); px(7,4,'#1a1a1a'); // watch on left wrist
+    /* Baggy black pants */
+    for(let i=-3;i<=6;i++){ px(i,6,'#161622'); px(i,7,'#14141e'); }
+    /* Legs animation */
+    if(f===0||f===2){
+      px(-3,8,'#14141e'); px(-2,8,'#14141e');
+      px(4,8,'#14141e'); px(5,8,'#14141e');
+      px(-4,9,'#ffffff'); px(-3,9,'#ffffff'); // White sneakers
+      px(5,9,'#ffffff'); px(6,9,'#ffffff');
+    } else {
+      px(3,8,'#14141e'); px(4,8,'#14141e');
+      px(-2,8,'#14141e'); px(-1,8,'#14141e');
+      px(3,9,'#ffffff'); px(4,9,'#ffffff');
+      px(-3,9,'#ffffff'); px(-2,9,'#ffffff');
+    }
+  }
+
+  /* Large seated character in center - Main visual identity matching reference photo */
+  function drawSitChar(){
+    const cx=W*.48-40, cy=H*.21;
+    const s=6.5; // Bigger presence & scale
+    function px(dx,dy,col){ ctx.fillStyle=col; ctx.fillRect(cx+dx*s,cy+dy*s,s,s); }
+
+    /* Voluminous Curly Black Hair with soft highlights */
+    const hc='#120a06', hch='#2d1a10';
+    for(let i=-4;i<=7;i++) px(i,-16,hc);
+    for(let i=-5;i<=8;i++){ px(i,-15,hc); px(i,-14,hc); }
+    for(let i=-6;i<=9;i++){ px(i,-13,hc); px(i,-12,hc); }
+    // Hair curls & texture
+    px(-6,-14,hch); px(-3,-16,hch); px(1,-17,hc); px(4,-16,hch); px(7,-15,hch);
+    px(-5,-11,hc); px(9,-12,hc); px(9,-11,hc);
+
+    /* Face Structure & Skin Tones */
+    const sk='#ca825b', skh='#db936c', sks='#b5714a';
+    for(let i=-4;i<=7;i++) for(let j=-11;j<=-5;j++) px(i,j,sk);
+    // Ears
+    px(-5,-8,sk); px(-5,-7,sks); px(8,-8,sk); px(8,-7,sks);
+
+    /* Dark Retro Sunglasses with Sleek Frame & Specular Highlight */
+    for(let i=-3;i<=1;i++) for(let j=-9;j<=-7;j++) px(i,j,'#0f1422');
+    for(let i=3;i<=7;i++) for(let j=-9;j<=-7;j++) px(i,j,'#0f1422');
+    px(2,-8,'#2a2a35'); // bridge
+    px(-2,-9,'#5c6b8a'); px(4,-9,'#5c6b8a'); // glass shine highlight
+
+    /* Nose, Mustache & Trimmed Goatee Beard */
+    px(2,-6,sks);
+    for(let i=0;i<=4;i++) px(i,-5,'#18100a'); // Mustache
+    px(1,-4,'#18100a'); px(2,-4,'#18100a'); px(3,-4,'#18100a'); // Goatee
+    px(2,-3,'#18100a');
+
+    /* Neck & Silver Pendant Necklace */
+    px(1,-4,sks); px(2,-4,sks);
+    px(0,-3,sk); px(1,-3,sk); px(2,-3,sk); px(3,-3,sk);
+    px(1,-2,'#d5d5de'); px(2,-2,'#d5d5de'); // Chain
+    px(1,-1,'#e2e2ec'); // Pendant
+
+    /* Oversized White Crew-Neck T-Shirt */
+    const wt='#f4f0e6', wts='#dbd5c5';
+    for(let i=-6;i<=9;i++){
+      for(let j=-2;j<=5;j++) px(i,j,wt);
+    }
+    for(let i=-7;i<=10;i++){
+      px(i,2,wt); px(i,3,wts); px(i,4,wts); px(i,5,wts);
+    }
+    // Loose sleeves
+    for(let j=-1;j<=4;j++){ px(-8,j,wt); px(-7,j,wt); px(10,j,wt); px(11,j,wt); }
+
+    /* Black Cross-Body Strap */
+    const st='#181822';
+    px(-7,-1,st); px(-6,0,st); px(-5,1,st); px(-4,2,st);
+    px(-3,3,st); px(-2,4,st); px(-1,5,st);
+
+    /* Arms, Silver Bracelet & Watch */
+    // Left Arm resting forward on knee
+    for(let j=1;j<=7;j++){ px(8,j,sk); px(9,j,sk); }
+    px(8,5,'#e0e0e8'); px(9,5,'#e0e0e8'); // Silver Bracelet
+    // Right Arm resting back
+    for(let j=1;j<=6;j++){ px(-7,j,sk); px(-8,j,sk); }
+    // Smartwatch on wrist
+    px(-8,4,'#14141c'); px(-7,4,'#14141c'); px(-8,5,'#282834');
+
+    /* Relaxed Baggy Black Cargo Pants (Seated Pose) */
+    const pt='#161622', pts='#0d0d16';
+    for(let i=-7;i<=11;i++){
+      for(let j=6;j<=12;j++) px(i,j,pt);
+    }
+    // Left leg extending toward camera
+    for(let i=-12;i<=-4;i++) for(let j=9;j<=14;j++) px(i,j,pt);
+    for(let i=-11;i<=-5;i++) px(i,15,pts);
+    // Right leg bent up at knee
+    for(let i=6;i<=13;i++) for(let j=8;j<=13;j++) px(i,j,pt);
+    for(let i=7;i<=12;i++) px(i,14,pts);
+
+    /* Crisp White Retro Sneakers */
+    const sn='#ffffff', sns='#d0d0d8';
+    // Front shoe
+    for(let i=-15;i<=-7;i++){ px(i,15,sn); px(i,16,sn); }
+    for(let i=-14;i<=-8;i++) px(i,17,sns);
+    // Right shoe
+    for(let i=8;i<=14;i++){ px(i,14,sn); px(i,15,sn); }
+    for(let i=9;i<=13;i++) px(i,16,sns);
+
+    /* Hand resting over knee */
+    px(9,7,sk); px(10,7,sk); px(11,7,sk);
+  }
+
+  /* Falcon companion */
+  function drawFalcon(){
+    falconCd++;
+    if(!falconOn && falconCd>380){
+      falconOn=true; falconX=-90;
+      falconY=70+Math.random()*H*.32; falconCd=0;
+    }
+    if(!falconOn) return;
+    falconX+=2.8;
+    if(falconX>W+110){ falconOn=false; }
+    const wa=Math.sin(t*7)*10;
+    /* body */
+    ctx.fillStyle='#6a4020'; ctx.fillRect(falconX,falconY+4,18,8);
+    /* head */
+    ctx.fillStyle='#3a2010'; ctx.fillRect(falconX+14,falconY+2,10,8);
+    /* beak */
+    ctx.fillStyle='#c09840'; ctx.fillRect(falconX+24,falconY+5,5,3);
+    /* eye */
+    ctx.fillStyle='#ffcc00'; ctx.fillRect(falconX+20,falconY+3,2,2);
+    /* wings */
+    ctx.fillStyle='#8a5a28';
+    ctx.beginPath();
+    ctx.moveTo(falconX+7,falconY+6);
+    ctx.lineTo(falconX-22,falconY+wa);
+    ctx.lineTo(falconX,falconY+9); ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(falconX+13,falconY+6);
+    ctx.lineTo(falconX+40,falconY-wa);
+    ctx.lineTo(falconX+18,falconY+9); ctx.closePath(); ctx.fill();
+    /* tail feathers */
+    ctx.fillStyle='#5a3018'; ctx.fillRect(falconX-4,falconY+8,6,5);
+  }
+
+  function render(){
+    t+=.016; bgOff+=.8;
+    ctx.clearRect(0,0,W,H);
+    sky();
+    drawStars();
+    drawMoon();
+    drawWorldMap();
+    drawClouds();
+    drawSun();
+    drawTower();
+    drawPalms();
+    drawBridge();
+    drawBuildings();
+    drawWater();
+    drawGround();
+    drawRunner();
+    drawFalcon();
+    requestAnimationFrame(render);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  render();
+}
+
+/* ================================================================
+   PORTRAIT CANVAS
+================================================================ */
+function initPortrait(){
+  const c = document.getElementById('portrait-canvas');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  const W=c.width, H=c.height;
+
+  /* Sky bg */
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0d0b1e'); g.addColorStop(.6,'#2d1b5e'); g.addColorStop(1,'#c45c2a');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+  /* Stars */
+  for(let i=0;i<25;i++){
+    ctx.fillStyle=`rgba(255,255,200,${Math.random()*.5+.2})`;
+    ctx.fillRect(Math.random()*W, Math.random()*H*.55, Math.random()*2+1, Math.random()*2+1);
+  }
+
+  /* City silhouette */
+  ctx.fillStyle='#090418';
+  const blds=[{x:0,w:22,h:30},{x:18,w:16,h:45},{x:30,w:26,h:25},
+              {x:W-60,w:20,h:35},{x:W-42,w:26,h:28},{x:W-20,w:20,h:40}];
+  for(const b of blds) ctx.fillRect(b.x, H*.72-b.h, b.w, b.h);
+
+  /* Ground */
+  ctx.fillStyle='#180a28'; ctx.fillRect(0,H*.72,W,H*.28);
+
+  const s=5.5, cx=W/2-12, cy=H*.24;
+  function px(dx,dy,col){ ctx.fillStyle=col; ctx.fillRect(cx+dx*s,cy+dy*s,s,s); }
+
+  /* Voluminous Curly Black Hair */
+  const hc='#120a06';
+  for(let i=-3;i<=5;i++) px(i,-10,hc);
+  for(let i=-4;i<=6;i++){ px(i,-9,hc); px(i,-8,hc); }
+  px(-5,-8,hc); px(7,-8,hc); px(-5,-7,hc); px(7,-7,hc);
+
+  /* Face Tones & Skin */
+  const sk='#ca825b', sks='#b5714a';
+  for(let i=-3;i<=5;i++) for(let j=-7;j<=-3;j++) px(i,j,sk);
+  px(-4,-5,sk); px(6,-5,sk);
+
+  /* Sunglasses */
+  for(let i=-2;i<=0;i++) px(i,-6,'#0f1422');
+  for(let i=2;i<=4;i++) px(i,-6,'#0f1422');
+  px(1,-6,'#333');
+
+  /* Mustache & Goatee Beard */
+  px(0,-4,'#160e0a'); px(1,-4,'#160e0a'); px(2,-4,'#160e0a');
+  px(1,-3,'#160e0a');
+
+  /* Neck & Silver Chain Necklace */
+  px(0,-2,sks); px(1,-2,sks); px(2,-2,sks);
+  px(0,-1,'#d5d5de'); px(1,-1,'#d5d5de'); px(2,-1,'#d5d5de');
+  px(1,0,'#e2e2ec');
+
+  /* White Tee Shirt & Black Strap */
+  for(let i=-5;i<=7;i++){ px(i,0,'#f4f0e6'); px(i,1,'#f4f0e6'); px(i,2,'#ded8cb'); }
+  px(-2,0,'#181822'); px(-1,1,'#181822'); px(0,2,'#181822');
+
+  /* Scanlines overlay */
+  for(let y=0;y<H;y+=3){ ctx.fillStyle='rgba(0,0,0,.08)'; ctx.fillRect(0,y,W,1); }
+
+  /* Green HUD glow tint */
+  ctx.fillStyle='rgba(126,200,80,.06)'; ctx.fillRect(0,0,W,H);
+}
+
+/* ================================================================
+   NAVIGATION
+================================================================ */
+let navIdx=0;
+const NAV_SECS=['hero','about','projects','skills','experience','achievements','game','contact'];
+
+function initNav(){
+  document.addEventListener('keydown', e => {
+    if(document.getElementById('boot').style.display==='none' || !document.getElementById('portfolio').style.display){
+      const items=document.querySelectorAll('.nav-item');
+      if(e.key==='ArrowDown'){ e.preventDefault(); navIdx=(navIdx+1)%NAV_SECS.length; setNavSel(items); }
+      else if(e.key==='ArrowUp'){ e.preventDefault(); navIdx=(navIdx-1+NAV_SECS.length)%NAV_SECS.length; setNavSel(items); }
+      else if(e.key==='Enter'){ goTo(NAV_SECS[navIdx]); }
+    }
+  });
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* Drag & Drop logic for retro phone menu */
+  const nav = document.getElementById('nav');
+  const topbar = nav.querySelector('.nav-topbar');
+  let isDragging = false, startX = 0, startY = 0, initialLeft = 0, initialTop = 0;
+
+  function startDrag(e){
+    isDragging = true;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    startX = clientX;
+    startY = clientY;
+    const rect = nav.getBoundingClientRect();
+    initialLeft = rect.left;
+    initialTop = rect.top;
+
+    // Switch to top/left pixel values and clear transform center offset
+    nav.style.transform = 'none';
+    nav.style.left = initialLeft + 'px';
+    nav.style.top = initialTop + 'px';
+    nav.style.right = 'auto';
+
+    document.addEventListener('mousemove', onDrag);
+    document.addEventListener('mouseup', stopDrag);
+    document.addEventListener('touchmove', onDrag, {passive: false});
+    document.addEventListener('touchend', stopDrag);
+  }
+
+  function onDrag(e){
+    if(!isDragging) return;
+    if(e.cancelable) e.preventDefault();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const dx = clientX - startX;
+    const dy = clientY - startY;
+
+    let newLeft = initialLeft + dx;
+    let newTop = initialTop + dy;
+
+    // Clamp within viewport padding
+    const maxLeft = window.innerWidth - nav.offsetWidth - 10;
+    const maxTop = window.innerHeight - nav.offsetHeight - 10;
+    newLeft = Math.max(10, Math.min(newLeft, maxLeft));
+    newTop = Math.max(10, Math.min(newTop, maxTop));
+
+    nav.style.left = newLeft + 'px';
+    nav.style.top = newTop + 'px';
+  }
+
+  function stopDrag(){
+    isDragging = false;
+    document.removeEventListener('mousemove', onDrag);
+    document.removeEventListener('mouseup', stopDrag);
+    document.removeEventListener('touchmove', onDrag);
+    document.removeEventListener('touchend', stopDrag);
+  }
+
+  if(topbar){
+    topbar.addEventListener('mousedown', startDrag);
+    topbar.addEventListener('touchstart', startDrag, {passive: false});
+  }
+}
+function setNavSel(items){
+  items.forEach((it,i)=>{ it.classList.toggle('sel',i===navIdx); it.classList.remove('active'); });
+}
+function onScroll(){
+  const sy=window.scrollY+window.innerHeight*.4;
+  let ai=0;
+  NAV_SECS.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el && el.offsetTop<=sy) ai=i;
+  });
+  navIdx=ai;
+  document.querySelectorAll('.nav-item').forEach((it,i)=>{
+    it.classList.toggle('active',i===ai);
+    it.classList.toggle('sel',i===ai);
+  });
+}
+function goTo(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('nav').classList.remove('open');
+}
+function toggleNav(){
+  document.getElementById('nav').classList.toggle('open');
+}
+
+/* ================================================================
+   SCROLL REVEAL
+================================================================ */
+function initReveal(){
+  const els=document.querySelectorAll('.rv');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:.12});
+  els.forEach(el=>obs.observe(el));
+}
+
+/* ================================================================
+   SKILL BARS
+================================================================ */
+function initSkillBars(){
+  const bars=document.querySelectorAll('.sk-fill');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.width=(e.target.dataset.w||'0')+'%';
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.4});
+  bars.forEach(b=>obs.observe(b));
+}
+
+/* ================================================================
+   RUNNER GAME ENGINE
+================================================================ */
+function initGame(){
+  const canvas=document.getElementById('gc');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+
+  /* Resize canvas responsively */
+  function rsz(){
+    const r=canvas.parentElement.getBoundingClientRect();
+    canvas.width=Math.min(900,Math.floor(r.width));
+    canvas.height=220;
+    GY=canvas.height-48;
+  }
+
+  let GY=172;
+  rsz();
+  window.addEventListener('resize',()=>{rsz();bg=makeBg();});
+
+  /* State */
+  const G={
+    state:'idle', score:0, hs:parseInt(localStorage.getItem('sg_hs')||'0'),
+    frame:0, speed:4, bgOff:0, nextObs:90
+  };
+  const P={ x:68, y:0, w:22, h:36, vy:0, og:true, jc:0 };
+  P.y = GY-P.h;
+  let obs=[], parts=[];
+
+  function makeBg(){
+    const arr=[];
+    for(let i=0;i<22;i++) arr.push({
+      x:Math.random()*900, w:16+Math.random()*30,
+      h:28+Math.random()*55, lit:Math.random()>.45
+    });
+    return arr;
+  }
+  let bg=makeBg();
+
+  /* Jump */
+  function jump(){
+    if(G.state==='idle'){ G.state='running'; return; }
+    if(G.state==='dead'){ reset(); return; }
+    if(P.jc<2){
+      P.vy = P.jc===0 ? -14 : -11.5;
+      P.jc++; P.og=false;
+      for(let i=0;i<7;i++) parts.push({
+        x:P.x+P.w/2, y:P.y+P.h, vx:(Math.random()-.5)*4.5,
+        vy:-Math.random()*3.5, life:22, col:'#7ec850'
+      });
+    }
+  }
+
+  function reset(){
+    P.y=GY-P.h; P.vy=0; P.og=true; P.jc=0;
+    obs=[]; parts=[];
+    G.score=0; G.frame=0; G.speed=4; G.nextObs=90; G.state='running';
+  }
+
+  function spawn(){
+    const type=Math.random()>.5?'rock':'pipe';
+    const h=type==='rock'?18+Math.random()*18:28+Math.random()*20;
+    obs.push({x:canvas.width+16, w:type==='rock'?26:16, h, type});
+    G.nextObs=Math.max(48, 70+Math.random()*70-G.speed*3);
+  }
+
+  function update(){
+    if(G.state!=='running') return;
+    G.frame++; G.score=Math.floor(G.frame/6);
+    G.speed=4+G.score/75; G.bgOff=(G.bgOff+G.speed*.45)%900;
+    /* player physics */
+    P.vy+=.68; P.y+=P.vy;
+    if(P.y>=GY-P.h){ P.y=GY-P.h; P.vy=0; P.og=true; P.jc=0; }
+    else P.og=false;
+    /* obstacles */
+    if(--G.nextObs<=0) spawn();
+    for(let i=obs.length-1;i>=0;i--){
+      obs[i].x-=G.speed;
+      if(obs[i].x+obs[i].w<0) obs.splice(i,1);
+    }
+    /* particles */
+    for(let i=parts.length-1;i>=0;i--){
+      const p=parts[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.22; p.life--;
+      if(p.life<=0) parts.splice(i,1);
+    }
+    /* collision */
+    const px1=P.x+4,px2=P.x+P.w-4,py1=P.y+4,py2=P.y+P.h-2;
+    for(const o of obs){
+      const ox1=o.x+2,ox2=o.x+o.w-2,oy1=GY-o.h;
+      if(px2>ox1&&px1<ox2&&py2>oy1&&py1<GY){ die(); return; }
+    }
+  }
+
+  function die(){
+    G.state='dead';
+    if(G.score>G.hs){ G.hs=G.score; localStorage.setItem('sg_hs',G.hs); }
+    for(let i=0;i<18;i++) parts.push({
+      x:P.x+P.w/2, y:P.y+P.h/2,
+      vx:(Math.random()-.5)*9, vy:-Math.random()*9,
+      life:45, col:`hsl(${Math.random()*60+5},80%,60%)`
+    });
+  }
+
+  /* Drawing */
+  function drawBg(){
+    const W=canvas.width, H=canvas.height;
+    const g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#0d0b1e'); g.addColorStop(.48,'#1a1535');
+    g.addColorStop(.7,'#3d2b5e'); g.addColorStop(.85,'#c45c2a');
+    g.addColorStop(1,'#e8942a');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    /* stars */
+    ctx.fillStyle='rgba(255,255,200,.6)';
+    for(let i=0;i<32;i++){
+      ctx.fillRect(((i*79+G.bgOff*.12)%W+W)%W, (i*37)%(H*.58), 1.5, 1.5);
+    }
+    /* bg buildings */
+    for(const b of bg){
+      const bx=((b.x-G.bgOff*.22)%(W+b.w)+W+b.w)%(W+b.w)-b.w;
+      ctx.fillStyle='#090418'; ctx.fillRect(bx,GY-b.h,b.w,b.h);
+      if(b.lit){
+        const a=.3+.3*Math.sin(G.frame*.02+b.x*.07);
+        ctx.fillStyle=`rgba(200,160,55,${a})`;
+        ctx.fillRect(bx+3,GY-b.h+4,5,6);
+        if(b.w>20) ctx.fillRect(bx+12,GY-b.h+4,5,6);
+      }
+    }
+  }
+  function drawGround(){
+    const W=canvas.width;
+    ctx.fillStyle='#2d4a1e'; ctx.fillRect(0,GY,W,canvas.height-GY);
+    ctx.fillStyle='#1a2a0e'; ctx.fillRect(0,GY,W,3);
+    const tw=32, off=G.bgOff%tw;
+    for(let x=-off;x<W;x+=tw){
+      ctx.fillStyle='#3d6a2e'; ctx.fillRect(x+1,GY+3,tw-3,7);
+      ctx.fillStyle='#2d5020'; ctx.fillRect(x+1,GY+10,tw-3,3);
+    }
+  }
+  function drawPlayer(){
+    const px=Math.round(P.x), py=Math.round(P.y);
+    const f=Math.floor(G.frame/8)%4;
+    /* shadow */
+    ctx.fillStyle='rgba(0,0,0,.35)';
+    ctx.beginPath(); ctx.ellipse(px+P.w/2,GY+2,12,4,0,0,Math.PI*2); ctx.fill();
+    /* Curly Hair */
+    ctx.fillStyle='#120a06';
+    ctx.fillRect(px+2,py-3,18,6); ctx.fillRect(px,py,4,4); ctx.fillRect(px+18,py,4,4);
+    /* Skin / Head */
+    ctx.fillStyle='#ca825b'; ctx.fillRect(px+3,py+3,16,10);
+    /* Sunglasses */
+    ctx.fillStyle='#0f1422'; ctx.fillRect(px+3,py+5,6,4); ctx.fillRect(px+13,py+5,6,4);
+    ctx.fillStyle='#333'; ctx.fillRect(px+9,py+5,4,2);
+    /* Goatee Beard */
+    ctx.fillStyle='#160e0a'; ctx.fillRect(px+8,py+11,6,3);
+    /* White Shirt & Strap */
+    ctx.fillStyle='#f4f0e6'; ctx.fillRect(px+1,py+13,20,12);
+    ctx.fillStyle='#181822'; ctx.fillRect(px+3,py+13,3,12); // strap
+    /* Arms & Watch */
+    ctx.fillStyle='#ca825b';
+    if(f<2){ ctx.fillRect(px-3,py+14,4,7); ctx.fillRect(px+21,py+16,4,5); ctx.fillStyle='#14141c'; ctx.fillRect(px-3,py+17,4,3); }
+    else { ctx.fillRect(px-3,py+16,4,5); ctx.fillRect(px+21,py+14,4,7); ctx.fillStyle='#14141c'; ctx.fillRect(px-3,py+18,4,3); }
+    /* Black Pants */
+    ctx.fillStyle='#161622'; ctx.fillRect(px+1,py+25,20,10);
+    /* Animated Legs & White Sneakers */
+    if(P.og && G.state==='running'){
+      ctx.fillStyle='#161622';
+      if(f===0||f===2){ ctx.fillRect(px+1,py+25,8,9); ctx.fillRect(px+13,py+23,8,7);
+        ctx.fillStyle='#ffffff'; ctx.fillRect(px-2,py+34,11,4); ctx.fillRect(px+13,py+30,11,4); }
+      else { ctx.fillRect(px+13,py+25,8,9); ctx.fillRect(px+1,py+23,8,7);
+        ctx.fillStyle='#ffffff'; ctx.fillRect(px+13,py+34,11,4); ctx.fillRect(px-2,py+30,11,4); }
+    } else {
+      ctx.fillStyle='#161622'; ctx.fillRect(px+1,py+25,8,7); ctx.fillRect(px+13,py+27,8,9);
+      ctx.fillStyle='#ffffff'; ctx.fillRect(px-2,py+32,11,4); ctx.fillRect(px+13,py+36,11,4);
+    }
+    /* Jump aura */
+    if(!P.og){
+      ctx.fillStyle='rgba(126,200,80,.22)';
+      ctx.fillRect(px-2,py+2,P.w+4,P.h-2);
+    }
+  }
+  function drawObs(){
+    for(const o of obs){
+      const oy=GY-o.h;
+      if(o.type==='rock'){
+        ctx.fillStyle='#5a4a3a'; ctx.fillRect(o.x,oy+6,o.w,o.h-6); ctx.fillRect(o.x+4,oy,o.w-8,o.h);
+        ctx.fillStyle='#7a6a5a'; ctx.fillRect(o.x+5,oy+2,o.w-12,4);
+        ctx.fillStyle='#3a2a1a'; ctx.fillRect(o.x,GY-4,o.w,4);
+      } else {
+        ctx.fillStyle='#1a5a10'; ctx.fillRect(o.x,oy,o.w,o.h);
+        ctx.fillStyle='#2a7a20'; ctx.fillRect(o.x+2,oy,o.w-4,o.h);
+        ctx.fillStyle='#105008'; ctx.fillRect(o.x-4,oy-9,o.w+8,11);
+        ctx.fillStyle='#1a6010'; ctx.fillRect(o.x-2,oy-7,o.w+4,9);
+      }
+    }
+  }
+  function drawParts(){
+    for(const p of parts){
+      ctx.fillStyle=p.col; ctx.globalAlpha=Math.max(0,p.life/40);
+      ctx.fillRect(p.x-2,p.y-2,4,4);
+    }
+    ctx.globalAlpha=1;
+  }
+  function drawHUD(){
+    const W=canvas.width;
+    ctx.fillStyle='rgba(15,26,8,.88)'; ctx.fillRect(6,6,150,38);
+    ctx.strokeStyle='#3d6a22'; ctx.lineWidth=1; ctx.strokeRect(6,6,150,38);
+    ctx.fillStyle='#f5c842'; ctx.font='8px "Press Start 2P"';
+    ctx.fillText(`SCORE ${G.score}`,13,22);
+    ctx.fillStyle='#7ec850'; ctx.fillText(`BEST  ${G.hs}`,13,36);
+    /* speed */
+    ctx.fillStyle='rgba(15,26,8,.88)'; ctx.fillRect(W-96,6,90,22);
+    ctx.strokeStyle='#3d6a22'; ctx.strokeRect(W-96,6,90,22);
+    ctx.fillStyle='#4a90d9'; ctx.font='7px "Press Start 2P"';
+    ctx.fillText(`SPD ${G.speed.toFixed(1)}`,W-88,20);
+  }
+  function drawOverlay(){
+    const W=canvas.width,H=canvas.height;
+    if(G.state==='idle'){
+      ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(0,0,W,H);
+      const bw=290,bh=68,bx=W/2-bw/2,by=H/2-bh/2;
+      ctx.fillStyle='rgba(15,26,8,.92)'; ctx.fillRect(bx,by,bw,bh);
+      ctx.strokeStyle='#3d6a22'; ctx.lineWidth=2; ctx.strokeRect(bx,by,bw,bh);
+      ctx.fillStyle='#f5c842'; ctx.font='10px "Press Start 2P"'; ctx.textAlign='center';
+      ctx.fillText('▶ PRESS SPACE / TAP',W/2,H/2-4);
+      ctx.fillStyle='#7ec850'; ctx.font='7px "Press Start 2P"';
+      ctx.fillText('TO START RUNNING',W/2,H/2+16);
+      ctx.textAlign='left';
+    }
+    if(G.state==='dead'){
+      ctx.fillStyle='rgba(0,0,0,.65)'; ctx.fillRect(0,0,W,H);
+      const bw=265,bh=88,bx=W/2-bw/2,by=H/2-bh/2;
+      ctx.fillStyle='rgba(20,8,8,.95)'; ctx.fillRect(bx,by,bw,bh);
+      ctx.strokeStyle='#e84040'; ctx.lineWidth=2; ctx.strokeRect(bx,by,bw,bh);
+      ctx.fillStyle='#e84040'; ctx.font='14px "Press Start 2P"'; ctx.textAlign='center';
+      ctx.fillText('GAME OVER',W/2,H/2-18);
+      ctx.fillStyle='#d4c89a'; ctx.font='8px "Press Start 2P"';
+      ctx.fillText(`SCORE: ${G.score}`,W/2,H/2+4);
+      ctx.fillStyle='#f5c842'; ctx.font='7px "Press Start 2P"';
+      ctx.fillText('SPACE / TAP TO RETRY',W/2,H/2+23);
+      ctx.textAlign='left';
+    }
+  }
+
+  function frame(){
+    update();
+    drawBg(); drawGround(); drawObs(); drawPlayer(); drawParts(); drawHUD(); drawOverlay();
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  /* Controls */
+  document.addEventListener('keydown', e=>{
+    if((e.code==='Space'||e.code==='ArrowUp')){
+      const r=document.getElementById('game').getBoundingClientRect();
+      if(r.top<window.innerHeight && r.bottom>0){
+        e.preventDefault(); jump();
+      }
+    }
+  });
+  canvas.addEventListener('click', jump);
+  canvas.addEventListener('touchstart', e=>{ e.preventDefault(); jump(); },{passive:false});
+}
+/* end game */
+</script>
+</body>
+</html>
